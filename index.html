@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Viewer & Games</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="toolbar">
+    <div class="nav-controls">
+      <button class="icon-btn" onclick="goBack()" title="Back">←</button>
+      <button class="icon-btn" onclick="goForward()" title="Forward">→</button>
+      <button class="icon-btn" onclick="reloadSite()" title="Reload">↻</button>
+      <button class="icon-btn games-btn" id="gamesToggle" onclick="toggleGames()" title="Games Menu">🎮</button>
+      <button class="icon-btn" onclick="openExternal()" title="Open in new tab">↗</button>
+    </div>
+
+    <div class="url-bar">
+      <input
+        type="text"
+        id="urlInput"
+        placeholder="Search DuckDuckGo or enter URL..."
+        autocapitalize="off"
+        autocorrect="off"
+      />
+      <button class="go-btn" onclick="handleInput()">Search / Go</button>
+    </div>
+  </div>
+
+  <div class="bookmarks">
+    <button class="bookmark-btn" onclick="openDuckDuckGo()">🦆 DuckDuckGo</button>
+    <button class="bookmark-btn canva-btn" onclick="openCanva()">🎨 Canva</button>
+    <button class="bookmark-btn skipvids-btn" onclick="openSkipVids()">🎬 SkipVids</button>
+    <button class="bookmark-btn" onclick="launchGame('http://play.ccssgames.com/welcome_to_data_games.html')">📊 Data Games</button>
+    <button class="bookmark-btn truffled-btn" onclick="launchGame('https://truffled.lol/')">🍄 Truffled</button>
+    <button class="bookmark-btn" onclick="toggleGames()">🎮 Games</button>
+  </div>
+
+  <div class="viewport">
+    <iframe id="viewer" src="https://example.com" title="Web Viewer"></iframe>
+
+    <div class="games-overlay" id="gamesOverlay">
+      <div class="games-header">
+        <h2>🎮 Games</h2>
+        <button class="close-games" onclick="toggleGames()">Close</button>
+      </div>
+
+      <div class="custom-game-bar">
+        <input
+          type="text"
+          id="customGameUrl"
+          placeholder="Paste any Brotato, SkipVids, or game link here to load it..."
+          autocapitalize="off"
+          autocorrect="off"
+        />
+        <button onclick="loadCustomGame()">Load</button>
+      </div>
+
+      <div class="games-grid">
+        <div class="game-card featured">
+          <div class="game-title">🥔 Brotato</div>
+          <div class="game-desc">Top-down arena roguelite shooter hosted on ZapGames. Click Play Here to load it in the viewer, or use ↗ for a new tab.</div>
+          <div class="game-actions">
+            <button class="play-btn" onclick="launchGame('https://zapgames.io/brotato')">Play Here</button>
+            <button class="popout-btn" onclick="window.open('https://zapgames.io/brotato', '_blank', 'noopener,noreferrer')" title="Open in new tab">↗</button>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <div class="game-title">📊 Data Games</div>
+          <div class="game-desc">Interactive data and graph games on play.ccssgames.com.</div>
+          <div class="game-actions">
+            <button class="play-btn" onclick="launchGame('http://play.ccssgames.com/welcome_to_data_games.html')">Play Here</button>
+            <button class="popout-btn" onclick="window.open('http://play.ccssgames.com/welcome_to_data_games.html', '_blank', 'noopener,noreferrer')" title="Open in new tab">↗</button>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <div class="game-title">🎬 SkipVids</div>
+          <div class="game-desc">Search DuckDuckGo for SkipVids in a new tab, or paste a direct link above to load it in the viewer.</div>
+          <div class="game-actions">
+            <button class="play-btn" onclick="openSkipVids()">Find Site</button>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <div class="game-title">🍄 Truffled</div>
+          <div class="game-desc">Browser game portal and web hub (truffled.lol). Use Play Here to embed or ↗ to open in a new tab.</div>
+          <div class="game-actions">
+            <button class="play-btn" onclick="launchGame('https://truffled.lol/')">Play Here</button>
+            <button class="popout-btn" onclick="window.open('https://truffled.lol/', '_blank', 'noopener,noreferrer')" title="Open in new tab">↗</button>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <div class="game-title">🕹️ CrazyGames Hub</div>
+          <div class="game-desc">Browse CrazyGames directly in a new tab to check for similar arena or action titles.</div>
+          <div class="game-actions">
+            <button class="play-btn" onclick="window.open('https://www.crazygames.com/', '_blank', 'noopener,noreferrer')">Open Site</button>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <div class="game-title">🔢 2048</div>
+          <div class="game-desc">Classic sliding tile puzzle game. Combine matching numbers to reach 2048.</div>
+          <div class="game-actions">
+            <button class="play-btn" onclick="launchGame('https://play2048.co/')">Play Here</button>
+            <button class="popout-btn" onclick="window.open('https://play2048.co/', '_blank', 'noopener,noreferrer')" title="Open in new tab">↗</button>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <div class="game-title">♟️ Lichess</div>
+          <div class="game-desc">Free, fast, and ad-free online chess against players or Stockfish AI.</div>
+          <div class="game-actions">
+            <button class="play-btn" onclick="launchGame('https://lichess.org/')">Play Here</button>
+            <button class="popout-btn" onclick="window.open('https://lichess.org/', '_blank', 'noopener,noreferrer')" title="Open in new tab">↗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
